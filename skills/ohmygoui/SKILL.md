@@ -1,36 +1,36 @@
 ---
 name: ohmygoui
-description: Build MyGo desktop GUI apps with the OhMyGoUi design foundation, including spacing, Row/Column layout, Spacer, typography, radius tokens, SVG icons and page scaffolding. Use mygoui for widgets.
+description: "OhMyGoUi 设计基础层：MyGo GUI 的间距、Row/Column、Spacer、排版、圆角、SVG 图标和页面骨架；控件使用 mygoui。Build MyGo desktop GUI apps with the OhMyGoUi design foundation; widgets come from mygoui."
 ---
 
 # OhMyGoUi
 
-`github.com/shuiping233/ohmygoui` is a **design foundation** for MyGo GUI apps. It provides spacing, layout, typography, radius tokens, SVG icons and page scaffolding. It does **not** provide widgets.
+`github.com/shuiping233/ohmygoui` 是 MyGo GUI 应用的**设计基础层**，提供间距、布局、排版、圆角、SVG 图标和页面骨架。它**不提供控件**。
 
-## First decision
+## 先做选择
 
-| Need | Use |
+| 需要 | 使用 |
 | --- | --- |
-| Button, card, form, menu, dialog, tabs, table, toast | `github.com/Cyenoch/mygoui` |
-| Gap, Row/Column, Spacer, Divider, scroll helpers | `github.com/shuiping233/ohmygoui/layout` |
-| Heading, body, muted/meta text, links, time | `github.com/shuiping233/ohmygoui/text` |
-| Radius tokens | `github.com/shuiping233/ohmygoui/style` |
-| SVG icons and parsing | `github.com/shuiping233/ohmygoui/svg` |
-| Page shell, header, section | `github.com/shuiping233/ohmygoui/page` |
-| App-specific rows and cards | the app, not this module |
+| 按钮、卡片、表单、菜单、对话框、tabs、表格、toast | `github.com/Cyenoch/mygoui` |
+| 间距、Row/Column、Spacer、Divider、滚动容器 | `github.com/shuiping233/ohmygoui/layout` |
+| 标题、正文、Muted/Meta、链接、时间 | `github.com/shuiping233/ohmygoui/text` |
+| 圆角 token | `github.com/shuiping233/ohmygoui/style` |
+| SVG 图标和解析 | `github.com/shuiping233/ohmygoui/svg` |
+| 页面骨架、页面标题、区块 | `github.com/shuiping233/ohmygoui/page` |
+| app 专属的行和卡片 | app，不属于本库 |
 
-Do not invent `ohmygoui.Button`, `ohmygoui.Card`, `ohmygoui.Dialog`, `ohmygoui.Input`, or similar. They do not exist.
+不要发明 `ohmygoui.Button`、`ohmygoui.Card`、`ohmygoui.Dialog`、`ohmygoui.Input` 之类的 API。它们不存在。
 
-## Install
+## 安装
 
 ```sh
 go get github.com/shuiping233/ohmygoui@latest
-go get github.com/Cyenoch/mygoui@latest   # when you need widgets
+go get github.com/Cyenoch/mygoui@latest   # 需要控件时
 ```
 
-## Theme
+## 主题
 
-Every helper reads `c.Theme()`. If the app uses mygoui, call `theme.Apply(c)` at the view root before building children:
+所有 helper 都读 `c.Theme()`。如果 app 使用 mygoui，在 view root、构建子元素之前调用 `theme.Apply(c)`：
 
 ```go
 func (m *Model) View(c *ui.Context) {
@@ -41,36 +41,36 @@ func (m *Model) View(c *ui.Context) {
 }
 ```
 
-Without mygoui, MyGo's default theme works unchanged.
+不使用 mygoui 时，MyGo 默认主题可以直接工作。
 
-## Layout
+## 布局
 
-Gaps are functions, not constants:
+间距是函数，不是常量：
 
 ```go
 layout.Row(c).Gap(layout.GapDefault(c))
 ```
 
-- L1 tightness: `GapFlush`, `GapHair`, `GapTight`, `GapCompact`, `GapDefault`, `GapLoose`.
-- L2 roles: `GapControl`, `GapListRow`, `GapMenu`, `GapCard`, `GapSection`, `GapPage`.
+- L1 松紧：`GapFlush`、`GapHair`、`GapTight`、`GapCompact`、`GapDefault`、`GapLoose`。
+- L2 角色：`GapControl`、`GapListRow`、`GapMenu`、`GapCard`、`GapSection`、`GapPage`。
 
-Containers:
+容器：
 
-- `layout.Row` and `layout.Column` default to `GapDefault`.
-- `RowTight`, `RowLoose`, `RowGap`, `WrapRow`.
-- `ColumnTight`, `ColumnLoose`, `ColumnGap`.
-- `FlexRow`, `FlexColumn`, `FillRow`, `FillColumn`, `ScrollFill`, `Divider`.
+- `layout.Row` / `layout.Column` 默认使用 `GapDefault`。
+- `RowTight`、`RowLoose`、`RowGap`、`WrapRow`。
+- `ColumnTight`、`ColumnLoose`、`ColumnGap`。
+- `FlexRow`、`FlexColumn`、`FillRow`、`FillColumn`、`ScrollFill`、`Divider`。
 
-Important alignment defaults:
+对齐默认值很重要：
 
-- `ui.Row` defaults to `AlignItems(ui.Center)`.
-- `ui.Column` defaults to `AlignItems(ui.Stretch)`.
-- Use `ui.Column(c).AlignItems(ui.Start)` when each child should be content-sized.
-- `AlignSelf` overrides the container for one child.
+- `ui.Row` 默认 `AlignItems(ui.Center)`。
+- `ui.Column` 默认 `AlignItems(ui.Stretch)`。
+- 需要子元素保持内容宽度时，用 `ui.Column(c).AlignItems(ui.Start)`。
+- `AlignSelf` 可以只覆盖某一个子元素。
 
 ### Spacer
 
-`layout.Spacer(c)` is an empty element that absorbs free space on the main axis.
+`layout.Spacer(c)` 是一个吸收主轴剩余空间的空元素。
 
 ```go
 layout.Row(c).Children(func() {
@@ -88,16 +88,16 @@ layout.Column(c).FillHeight().Children(func() {
 })
 ```
 
-Use:
+使用规则：
 
-- `Spacer` for one flexible gap;
-- `.Justify(ui.SpaceBetween)` when every gap should share the free space;
-- `.Grow(1).MinWidth(0)` on a content child when the content itself should fill;
-- `Gap*` for fixed spacing.
+- 只有一个空位需要弹性：`Spacer`。
+- 所有子元素之间都要均分空余：`.Justify(ui.SpaceBetween)`。
+- 中间有内容且内容要占满：中间元素 `.Grow(1).MinWidth(0)`。
+- 固定间距：`Gap*`。
 
-Do not write `ui.Box(c).Grow(1)` for a spacer; use `layout.Spacer(c)`.
+不要用 `ui.Box(c).Grow(1)` 充当 spacer；用 `layout.Spacer(c)`。
 
-## Text
+## 排版
 
 ```go
 text.PageTitle(c, "Settings")
@@ -108,11 +108,11 @@ text.Meta(c, "12 comments")
 text.TimeMuted(c, updatedAt)
 ```
 
-Scale: `Tiny` 0.75rem, `Small` 0.85rem, `Meta` 0.8rem, `Default` 1rem, `Heading` 1.1rem, `Subheading` 1.3rem, `Title` 1.6rem, `PageTitle` 1.8rem.
+字号档位：`Tiny` 0.75rem，`Small` 0.85rem，`Meta` 0.8rem，`Default` 1rem，`Heading` 1.1rem，`Subheading` 1.3rem，`Title` 1.6rem，`PageTitle` 1.8rem。
 
-Do not mix `ohmygoui/text` headings with `mygoui.Typography` headings on the same page; choose one type scale.
+不要在同一页混用 `ohmygoui/text` 的标题和 mygoui 的 `Typography` 标题；只选一套字号体系。
 
-## Radius
+## 圆角
 
 ```go
 row.Radius(style.DefaultRadius(c))
@@ -121,52 +121,52 @@ image.Radius(style.MediaRadius(c))
 badge.Radius(style.PillRadius(c))
 ```
 
-Do not hardcode `Radius(12)` or `Radius(999)`.
+不要硬编码 `Radius(12)` 或 `Radius(999)`。
 
-## Icons
+## 图标
 
-`svg` exports shared `*ui.SVG` values and helpers:
+`svg` 导出共享的 `*ui.SVG` 和解析 helper：
 
 ```go
 ui.Icon(c, svg.Search).FontSize(c.Theme().Space(4))
 ui.Icon(c, svg.Close).FontSize(c.Theme().Space(3.5)).TextColor(c.Theme().TextMuted)
 ```
 
-- `svg.Parse(shapes)` builds a 24x24 Lucide-style icon.
-- `svg.RawSvgParse(source)` parses a full SVG string.
-- For generic icons beyond the shared set, use `mygoicons`, the Lucide set used by mygoui.
-- The app's own icon sizing helpers are app-specific; do not assume they exist in this module.
+- `svg.Parse(shapes)` 构造 24x24 Lucide 风格的图标。
+- `svg.RawSvgParse(source)` 解析完整 SVG 字符串。
+- 共享图标集之外的通用图标优先用 `mygoicons`，也就是 mygoui 使用的 Lucide 集合。
+- app 自己的 icon 尺寸 helper 是 app 专属的，不要假设本库里有。
 
-## Pages
+## 页面
 
 ```go
 page.Page(c, func() {
     page.PageHeader(c, "Settings", "Manage the app", nil)
     page.Section(c, "Appearance", "Theme and density", func() {
-        // controls from mygoui
+        // 这里放 mygoui 控件
     })
 })
 ```
 
-- `page.Page` and `page.PageWidth`: scrolling page, default max width 1240.
-- `page.PageFill` and `page.PageFillWidth`: non-scrolling page.
-- `page.PageHeader`: title, subtitle, actions; returns `ui.Element`.
-- `page.Section`: section title, description, body; returns `ui.Element`.
-- Page padding is 4 units vertical and 8 units horizontal.
+- `page.Page` / `page.PageWidth`：可滚动页面，默认最大宽度 1240。
+- `page.PageFill` / `page.PageFillWidth`：填满剩余高度、不滚动。
+- `page.PageHeader`：标题、副标题、动作区；返回 `ui.Element`。
+- `page.Section`：区块标题、说明、内容；返回 `ui.Element`。
+- 页面 padding：上下 4 个 Space 单位，左右 8 个。
 
-## Common pitfalls
+## 常见坑
 
-1. Do not add widgets to `ohmygoui`; use mygoui.
-2. `ui.Text` creates and appends a node immediately. Do not create both branches of a title: choose `text.Bold` or `text.Muted` with `if`/`else`.
-3. `Column` stretches children horizontally by default. Use `AlignItems(ui.Start)` when a child should keep its content width.
-4. Do not hardcode colors, radii, font sizes or spacing. Use `c.Theme()`, `text.*`, `style.*` and `layout.Gap*`.
-5. `layout` and `mygoui/layout` both exist. Alias mygoui's package as `shell` when importing both.
-6. Do not use `Justify(ui.SpaceBetween)` when only one gap should flex; use `layout.Spacer(c)`.
-7. Do not assume every icon exists in `ohmygoui/svg`; fall back to `mygoicons`.
+1. 不要往 `ohmygoui` 里加控件；控件用 mygoui。
+2. `ui.Text` 一调用就创建并挂到父节点。不要同时创建标题的两个分支；用 `if`/`else` 只创建 `text.Bold` 或 `text.Muted` 其中一个。
+3. `Column` 默认横向拉伸子元素。需要子元素保持内容宽度时，用 `AlignItems(ui.Start)`。
+4. 不要硬编码颜色、圆角、字号或间距；用 `c.Theme()`、`text.*`、`style.*`、`layout.Gap*`。
+5. `layout` 和 `mygoui/layout` 同时存在；同时 import 时把 mygoui 的包命名为 `shell`。
+6. 只有一个空位需要弹性时，不要用 `Justify(ui.SpaceBetween)`；用 `layout.Spacer(c)`。
+7. 不要假设 `ohmygoui/svg` 有所有图标；缺图标时用 `mygoicons`。
 
-## References
+## 参考
 
-- [API reference](references/api.md)
-- [Layout patterns](references/layout-patterns.md)
-- [Design rules](https://github.com/shuiping233/ohmygoui/blob/main/DESIGN.md)
-- [Package boundaries](https://github.com/shuiping233/ohmygoui/blob/main/docs/component-map.md)
+- [API 参考](references/api.md)
+- [布局模板](references/layout-patterns.md)
+- [设计规则](https://github.com/shuiping233/ohmygoui/blob/main/DESIGN.md)
+- [包边界](https://github.com/shuiping233/ohmygoui/blob/main/docs/component-map.md)

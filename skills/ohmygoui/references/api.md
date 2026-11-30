@@ -1,21 +1,21 @@
-# OhMyGoUi API reference
+# OhMyGoUi API 参考
 
-All functions take the current build's `*ui.Context`. Spacing, type and radius values come from `c.Theme()`; when mygoui is in use, call `theme.Apply(c)` at the view root first.
+所有函数都接收当前 build 的 `*ui.Context`。间距、字号和圆角都来自 `c.Theme()`；使用 mygoui 时，先在 view root 调用 `theme.Apply(c)`。
 
 ## layout
 
-### Gap presets
+### 间距预设
 
 ```go
 func GapFlush(*ui.Context) float32     // 0
-func GapHair(c *ui.Context) float32    // 0.5 Space units
+func GapHair(c *ui.Context) float32    // 0.5 个 Space 单位
 func GapTight(c *ui.Context) float32   // 1
 func GapCompact(c *ui.Context) float32 // 1.5
 func GapDefault(c *ui.Context) float32 // 2
 func GapLoose(c *ui.Context) float32   // 3
 ```
 
-Role presets:
+角色预设：
 
 ```go
 func GapSection(c *ui.Context) float32 // 4
@@ -26,7 +26,7 @@ func GapMenu(c *ui.Context) float32    // GapDefault
 func GapCard(c *ui.Context) float32    // GapSection
 ```
 
-### Containers
+### 容器
 
 ```go
 func Row(c *ui.Context) ui.Element
@@ -50,22 +50,22 @@ func Divider(c *ui.Context) ui.Element
 func Spacer(c *ui.Context) ui.Element
 ```
 
-`Spacer` is an empty Box with `Grow(1).MinWidth(0).MinHeight(0)`. Use it for one flexible gap; use `.Justify(ui.SpaceBetween)` when every gap should share free space; use `.Grow(1).MinWidth(0)` on a content child when the content itself should grow.
+`Spacer` 是空的 Box，内部是 `Grow(1).MinWidth(0).MinHeight(0)`。一个空位需要弹性时用它；所有间距都要均分时用 `.Justify(ui.SpaceBetween)`；中间有内容且内容要占满时，给中间元素 `.Grow(1).MinWidth(0)`。
 
 ## text
 
-### Scale
+### 字号
 
 ```go
-func Tiny(c *ui.Context) float32    // 0.75rem
-func Small(c *ui.Context) float32   // 0.85rem
-func Medium(c *ui.Context) float32  // 1rem
-func Large(c *ui.Context) float32   // 1.3rem
-func Huge(c *ui.Context) float32    // 1.6rem
+func Tiny(c *ui.Context) float32     // 0.75rem
+func Small(c *ui.Context) float32    // 0.85rem
+func Medium(c *ui.Context) float32   // 1rem
+func Large(c *ui.Context) float32    // 1.3rem
+func Huge(c *ui.Context) float32     // 1.6rem
 func MetaSize(c *ui.Context) float32 // 0.8rem
 ```
 
-### Elements
+### 文本元素
 
 ```go
 func PageTitle(c *ui.Context, value string) ui.Element
@@ -81,7 +81,7 @@ func Compact(c *ui.Context, value string) ui.Element
 func TinyText(c *ui.Context, value string) ui.Element
 ```
 
-### Links and time
+### 链接和时间
 
 ```go
 func Link(c *ui.Context, label string, url string) ui.Element
@@ -111,9 +111,9 @@ func Parse(shapes string) *ui.SVG
 func RawSvgParse(svg string) *ui.SVG
 ```
 
-`svg` also exports shared icon values such as `Search`, `Close`, `ChevronDown`, `ChevronLeft`, `ChevronRight`, `ExternalLink`, `Info`, `Warning`, `Error`, `Success`, `Copy`, `Download`, `Play`, `Pause`, `Volume`, `Fullscreen`, `Issue`, `PullRequest`, `Repo`, `Commit`, `Branch`, `Tag`, `Comment`, and `Github`. Read `svg/svg.go` for the complete set.
+`svg` 还导出一批共享图标，例如 `Search`、`Close`、`ChevronDown`、`ChevronLeft`、`ChevronRight`、`ExternalLink`、`Info`、`Warning`、`Error`、`Success`、`Copy`、`Download`、`Play`、`Pause`、`Volume`、`Fullscreen`、`Issue`、`PullRequest`、`Repo`、`Commit`、`Branch`、`Tag`、`Comment`、`Github`。完整集合见 `svg/svg.go`。
 
-Size icons with MyGo directly:
+用 MyGo 直接设置图标尺寸：
 
 ```go
 ui.Icon(c, svg.Search).FontSize(c.Theme().Space(4))
@@ -132,15 +132,15 @@ func PageHeader(c *ui.Context, title, subtitle string, actions func()) ui.Elemen
 func Section(c *ui.Context, title, subtitle string, body func()) ui.Element
 ```
 
-`Page` and `PageWidth` scroll; `PageFill` and `PageFillWidth` fill the remaining height. Pages use 4 Space units of vertical padding and 8 of horizontal padding. `PageFillWidth` centers the content with `Margin(0, ui.Auto)`.
+`Page` / `PageWidth` 可滚动；`PageFill` / `PageFillWidth` 填满剩余高度。页面默认上下 4 个 Space 单位、左右 8 个；`PageFillWidth` 用 `Margin(0, ui.Auto)` 居中内容。
 
-## Theme and alignment
+## 主题与对齐
 
-- `ui.Row` defaults to `AlignItems(ui.Center)`.
-- `ui.Column` defaults to `AlignItems(ui.Stretch)`.
-- `AlignSelf` defaults to `alignAuto`, which inherits the container's `AlignItems`.
-- `AlignItems` affects all children; `AlignSelf` overrides one child.
-- `Stretch` fills the cross axis. `Baseline` aligns the first text lines in a row and behaves like `Start` in a column.
-- `Start`, `Center` and `End` follow the cross axis: top/bottom in a row, left/right in a column.
-- `SpaceBetween`, `SpaceAround` and `SpaceEvenly` belong to `Justify` and `AlignContent`, not `AlignItems` or `AlignSelf`.
-- Use `.Justify(ui.SpaceBetween)` on either a row or a column to push the first and last child to the edges.
+- `ui.Row` 默认 `AlignItems(ui.Center)`。
+- `ui.Column` 默认 `AlignItems(ui.Stretch)`。
+- `AlignSelf` 默认 `alignAuto`，继承容器的 `AlignItems`。
+- `AlignItems` 影响所有子元素；`AlignSelf` 只覆盖一个子元素。
+- `Stretch` 填满交叉轴；`Baseline` 在 Row 里按首行文本基线对齐，在 Column 里等同 `Start`。
+- `Start` / `Center` / `End` 跟随交叉轴：Row 里是上/中/下，Column 里是左/中/右。
+- `SpaceBetween` / `SpaceAround` / `SpaceEvenly` 属于 `Justify` 和 `AlignContent`，不要用在 `AlignItems` / `AlignSelf`。
+- 想让首尾贴边，Row 和 Column 都可以用 `.Justify(ui.SpaceBetween)`。

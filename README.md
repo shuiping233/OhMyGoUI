@@ -44,7 +44,7 @@ Non-interactive:
 npx skills add shuiping233/ohmygoui --skill ohmygoui -y
 ```
 
-The skill covers the design foundation, layout recipes and the boundary against mygoui.
+The skill covers the design foundation, layout recipes and the boundary against mygoui. Its body is written in Chinese for auditability; the description keeps English keywords for retrieval.
 
 ## Links
 

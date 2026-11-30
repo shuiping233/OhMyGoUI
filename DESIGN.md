@@ -4,6 +4,29 @@ OhMyGoUi 是设计基础层，不是控件库。它统一“间距、排版、�
 
 默认视觉是宽松、安静、信息密度中等：留白优先于分割线，层级优先于颜色，一个区域只保留一个主要动作。
 
+## 边界
+
+- 只放跨 app 复用的设计基础代码：间距、排版、圆角、图标、页面骨架。
+- 不新增控件。按钮、卡片、表单、浮层、表格、导航等一律用 mygoui。
+- 不 import mygoui，也不 import 任何 app 代码。
+- 只依赖 `github.com/egoist/mygo/ui` 和必要的纯工具库（如 `go-humanize`）。
+- 不访问网络、磁盘或应用状态，不启动 goroutine。
+- 不把 GitHub 业务组件、OAuth 流程、下载任务等放进本库。
+
+## 包与依赖
+
+| 包 | 内容 |
+| --- | --- |
+| `layout` | gap、Row/Column、Spacer、Divider、滚动容器 |
+| `text` | 字号层级、标题、Muted/Meta、链接、时间 |
+| `style` | 圆角等语义 token |
+| `svg` | 共享图标集和解析 helper |
+| `page` | 页面骨架、标题和区块组合 |
+| `docs` | 设计规则和归属说明 |
+| `examples` | 用法示例和截图 |
+
+`page` 是唯一允许同时 import `layout` 和 `text` 的组合包；其他包保持底层、单一职责。新增包前先和开发者确认；默认只扩展这五个包。
+
 ## 间距
 
 一切间距用 `c.Theme().Space(n)`，通过 `layout` 的预设取值，不写裸数字。
@@ -73,29 +96,28 @@ L2 角色：
 
 `svg` 包提供共享 SVG 和 `Parse` / `RawSvgParse`。
 
-尺寸分档：
+尺寸用 `ui.Icon(c, icon).FontSize(c.Theme().Space(n))`：
 
-| helper | 单位 | 默认 DIP | 对应 mygoui |
-| --- | --- | --- | --- |
-| `TinyIcon` | 3 | 12 | `IconXS` |
-| `SmallIcon` | 3.5 | 14 | `IconSM` |
-| `Icon` | 4 | 16 | `IconMD` |
-| `LargeIcon` | 5 | 20 | `IconLG` |
-| `XLargeIcon` | 6 | 24 | — |
+| n | 默认 DIP | 用途 |
+| --- | ---: | --- |
+| 3 | 12 | 极小 |
+| 3.5 | 14 | 小 |
+| 4 | 16 | 默认 |
+| 5 | 20 | 大 |
+| 6 | 24 | 特大 |
 
 - 通用图标优先用 `mygoicons`（Lucide），和 mygoui 控件保持一致。
 - `ohmygoui/svg` 保留项目通用图标和 GitHub 业务图标；传 `*ui.SVG` 给 mygoui 控件时，必须显式覆盖默认图标。
 - 不要手写 SVG 字符串；用 `Parse` 或 `RawSvgParse`。
+- app 自己的 icon helper 不进本库。
 
-## 主题兼容
+## 主题
 
-所有 helper 读 `c.Theme()`。因此：
-
+- 所有尺寸、颜色、间距从 `c.Theme()` 读取，不写死。
+- 不缓存 theme，不调用 `c.SetTheme`，不维护第二套全局主题。
 - 不用 mygoui 的 app：跟随 mygo 默认主题。
 - 用 mygoui 的 app：在 view root 调用 `theme.Apply(c)`，本库自动跟随 mygoui 的 spacing、radius、颜色和字号。
-- 不要在库内缓存 theme，也不要调用 `c.SetTheme`。
-
-`style` 只是语义门面。如果 mygoui 的圆角档位变化，优先调整 `style` 的偏移，不要在调用点写死。
+- `style` 只是语义门面。如果 mygoui 的圆角档位变化，优先调整 `style` 的偏移，不要在调用点写死。
 
 ## 组合规则
 
@@ -109,13 +131,23 @@ L2 角色：
 - 圆角与图标：`style` / `svg`。
 - 业务组件：留在 app，不进本库。
 
+## API 约定
+
+- 函数第一个参数是 `*ui.Context`，返回 `ui.Element` 或 `float32`。
+- 导出 API 必须有 Go doc 注释。内部实现不写解释性注释，除非是代码无法表达的坑点或外置条件。
+- 不引入包级可变状态。
+- 不手动调用 `Key()`；列表身份由调用方用 `ui.ListState.Key` 管理。
+- 图标参数用 `*ui.SVG`，调用方必须能覆盖默认值。
+- 不新增 IO、网络或磁盘访问。
+- 不在库里打印日志。
+
 ## AI 检查清单
 
 1. 页面骨架是否用 `page.*`，而不是自己拼 Scroll + Padding + MaxWidth？
 2. 间距是不是取自 `layout.Gap*`，而不是手写数字？
 3. 字号是否来自 `text.*`，页面是否只有一个 `PageTitle`？
 4. 圆角是否来自 `style.*`，没有裸写 `Radius`？
-5. 图标尺寸是否用 `svg` 的 helper，和 mygoui 控件是否一致？
+5. 图标尺寸是否用 `ui.Icon` + `Theme().Space`，和 mygoui 控件是否一致？
 6. 是否误把控件加进了 `ohmygoui`？
 7. 是否在库里 import 了 mygoui 或 app 代码？
 8. 是否缓存了 theme 或手写了颜色？

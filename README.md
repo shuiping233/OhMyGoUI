@@ -1,10 +1,10 @@
 # OhMyGoUi
 
-A small design foundation for MyGo GUI apps: spacing, typography, radius tokens and SVG icons.
+A small design foundation for MyGo GUI apps: spacing, typography, radius tokens, SVG icons and page scaffolding.
 
 Module: `github.com/shuiping233/ohmygoui`
 
-OhMyGoUi is **not** a widget library. Use [mygoui](https://github.com/Cyenoch/mygoui) for buttons, cards, forms, overlays, tables and other controls. This module only owns the pieces every MyGo app needs but mygoui does not provide.
+OhMyGoUi is **not** a widget library. Use the native MyGo controls or another widget library for buttons, cards, forms, overlays, tables and other controls. This module only owns the pieces every MyGo app needs but a widget library does not provide.
 
 ## Packages
 
@@ -28,7 +28,7 @@ import (
 )
 ```
 
-Every helper reads `c.Theme()`, so it follows whatever theme the host installs. If the app calls `theme.Apply(c)` from mygoui, spacing, radius, colors and font size follow mygoui automatically.
+Every helper reads `c.Theme()`, so it follows whatever theme the host or widget library installs. This module never installs a theme.
 
 ## Agent skills
 
@@ -44,10 +44,10 @@ Non-interactive:
 npx skills add shuiping233/ohmygoui --skill ohmygoui -y
 ```
 
-The skill covers the design foundation, layout recipes and the boundary against mygoui. Its body is written in Chinese for auditability; the description keeps English keywords for retrieval.
+The skill covers the design foundation, layout recipes and the boundary against native MyGo controls and other widget libraries. Its body is written in Chinese for auditability; the description keeps English keywords for retrieval.
 
 ## Links
 
 - [DESIGN.md](DESIGN.md): spacing, typography, radius and icon rules.
 - [AGENTS.md](AGENTS.md): development, test and version rules.
-- [docs/component-map.md](docs/component-map.md): what belongs here, what belongs to mygoui, and what stays in the app.
+- [docs/component-map.md](docs/component-map.md): what belongs here, what belongs to the widget layer, and what stays in the app.

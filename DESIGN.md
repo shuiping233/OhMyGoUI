@@ -1,14 +1,14 @@
 # OhMyGoUi Design
 
-OhMyGoUi 是设计基础层，不是控件库。它统一“间距、排版、圆角、图标”四件事；按钮、卡片、表单、浮层等控件由 mygoui 提供。
+OhMyGoUi 是设计基础层，不是控件库。它统一“间距、排版、圆角、图标”四件事；按钮、卡片、表单、浮层等控件由原生 MyGo 控件或其他控件库提供。
 
 默认视觉是宽松、安静、信息密度中等：留白优先于分割线，层级优先于颜色，一个区域只保留一个主要动作。
 
 ## 边界
 
 - 只放跨 app 复用的设计基础代码：间距、排版、圆角、图标、页面骨架。
-- 不新增控件。按钮、卡片、表单、浮层、表格、导航等一律用 mygoui。
-- 不 import mygoui，也不 import 任何 app 代码。
+- 不新增控件。按钮、卡片、表单、浮层、表格、导航等一律用原生 MyGo 控件或其他控件库。
+- 不 import 任何控件库，也不 import 任何 app 代码。
 - 只依赖 `github.com/egoist/mygo/ui` 和必要的纯工具库（如 `go-humanize`）。
 - 不访问网络、磁盘或应用状态，不启动 goroutine。
 - 不把 GitHub 业务组件、OAuth 流程、下载任务等放进本库。
@@ -71,14 +71,14 @@ L2 角色：
 - 正文用 `text.Default`；次要文字用 `text.Muted` / `text.Meta`。
 - 标题层级一次只跳一级；不要用字号代替布局分区。
 - 链接用 `text.Link` / `text.LinkAction`，不要手写 underline + color。
-- 页面标题统一用 `text`。不要在同一页混用 mygoui 的 `Typography` 标题层级，两套比例会打架。
+- 页面标题统一用 `text`。不要在同一页混用控件库的排版标题层级，两套比例会打架。
 
 ## 页面配方
 
 - 可滚动页面用 `page.Page` / `page.PageWidth`；填满高度的页面用 `page.PageFill` / `page.PageFillWidth`。
 - 页面默认 padding 上下 4、左右 8 个 `Space` 单位；内容最大宽度 `page.BigPagesMaxWidthPx`（1240 px）。
 - 页面标题用 `page.PageHeader`；页面区块用 `page.Section`。
-- 页面内部再按 `layout.Row` / `layout.Column` 组织；控件用 mygoui。
+- 页面内部再按 `layout.Row` / `layout.Column` 组织；控件用原生 MyGo 控件或其他控件库。
 - 不要自己拼 Scroll + Padding + MaxWidth；需要不同宽度时用 `PageWidth` / `PageFillWidth`。
 
 ## 圆角
@@ -106,8 +106,8 @@ L2 角色：
 | 5 | 20 | 大 |
 | 6 | 24 | 特大 |
 
-- 通用图标优先用 `mygoicons`（Lucide），和 mygoui 控件保持一致。
-- `ohmygoui/svg` 保留项目通用图标和 GitHub 业务图标；传 `*ui.SVG` 给 mygoui 控件时，必须显式覆盖默认图标。
+- 通用图标可以用原生 MyGo 的 `ui.SVG`、项目已有的图标库，或本库的 `svg`；如果使用外部图标库，保持尺寸和描边与控件库一致。
+- `ohmygoui/svg` 保留项目通用图标和 GitHub 业务图标；传给控件库的图标参数时，必须显式覆盖默认图标。
 - 不要手写 SVG 字符串；用 `Parse` 或 `RawSvgParse`。
 - app 自己的 icon helper 不进本库。
 
@@ -115,9 +115,9 @@ L2 角色：
 
 - 所有尺寸、颜色、间距从 `c.Theme()` 读取，不写死。
 - 不缓存 theme，不调用 `c.SetTheme`，不维护第二套全局主题。
-- 不用 mygoui 的 app：跟随 mygo 默认主题。
-- 用 mygoui 的 app：在 view root 调用 `theme.Apply(c)`，本库自动跟随 mygoui 的 spacing、radius、颜色和字号。
-- `style` 只是语义门面。如果 mygoui 的圆角档位变化，优先调整 `style` 的偏移，不要在调用点写死。
+- 宿主或控件库没有安装主题时：跟随 MyGo 默认主题。
+- 宿主或控件库把主题写进 `c.Theme()` 时：本库自动跟随它的 spacing、radius、颜色和字号。
+- `style` 只是语义门面。如果控件库的圆角档位变化，优先调整 `style` 的偏移，不要在调用点写死。
 
 ## 组合规则
 
@@ -126,7 +126,7 @@ L2 角色：
 - 两端对齐：`layout.Row(c).Justify(ui.SpaceBetween)` / `layout.Column(c).Justify(ui.SpaceBetween)`。
 - 单点弹性空位：`layout.Spacer(c)`。
 - 中间内容占满：中间元素 `.Grow(1).MinWidth(0)`，不要用空 Box 代替。
-- 控件：mygoui 的 `Button`、`Card`、`Form`、`Overlay`、`Navigation`。
+- 控件：原生 MyGo 控件或其他控件库的 `Button`、`Card`、`Form`、`Overlay`、`Navigation`。
 - 页面标题与正文：`text`。
 - 圆角与图标：`style` / `svg`。
 - 业务组件：留在 app，不进本库。
@@ -147,7 +147,7 @@ L2 角色：
 2. 间距是不是取自 `layout.Gap*`，而不是手写数字？
 3. 字号是否来自 `text.*`，页面是否只有一个 `PageTitle`？
 4. 圆角是否来自 `style.*`，没有裸写 `Radius`？
-5. 图标尺寸是否用 `ui.Icon` + `Theme().Space`，和 mygoui 控件是否一致？
+5. 图标尺寸是否用 `ui.Icon` + `Theme().Space`，和当前控件库是否一致？
 6. 是否误把控件加进了 `ohmygoui`？
-7. 是否在库里 import 了 mygoui 或 app 代码？
+7. 是否在库里 import 了控件库或 app 代码？
 8. 是否缓存了 theme 或手写了颜色？

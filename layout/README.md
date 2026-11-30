@@ -13,7 +13,7 @@ layout.Row(c).Gap(layout.GapDefault(c))
 
 不要再在调用点写 `t.Space(layout.GapX)`，也不要把 gap 当裸数字传递。
 
-本包的 `layout` 是流式布局。mygoui 也有一个 `layout` 包（Scaffold/TitleBar/SplitView）；同时引用时把 mygoui 的包命名为 `shell`。页面骨架不在本包，用 `ohmygoui/page`。
+本包的 `layout` 是流式布局。如果项目使用的控件库也有自己的 `layout` 包（常见于窗口壳），同时引用时用别名区分，例如 `shell`。页面骨架不在本包，用 `ohmygoui/page`。
 
 ## 默认密度
 

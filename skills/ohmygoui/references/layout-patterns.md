@@ -6,9 +6,6 @@
 import (
     "github.com/egoist/mygo/ui"
 
-    "github.com/Cyenoch/mygoui"
-    "github.com/Cyenoch/mygoui/theme"
-
     "github.com/shuiping233/ohmygoui/layout"
     "github.com/shuiping233/ohmygoui/page"
     "github.com/shuiping233/ohmygoui/style"
@@ -17,32 +14,23 @@ import (
 )
 ```
 
-控件使用 `github.com/Cyenoch/mygoui`（以及它的 `form`、`overlay`、`navigation` 等包）。两个 layout 包同时出现时，把 mygoui 的包命名为 `shell`：
-
-```go
-import (
-    "github.com/shuiping233/ohmygoui/layout"
-    shell "github.com/Cyenoch/mygoui/layout"
-)
-```
+控件使用原生 MyGo 控件或其他控件库。如果控件库也有 `layout` 包（常见于窗口壳），同时 import 时用别名区分，例如 `shell`。
 
 ## 页面骨架
 
-app 使用 mygoui 时，在 view root 调用 `theme.Apply(c)`。它安装的主题会被 `c.Theme()` 和所有 OhMyGoUi helper 读取。
+主题由宿主或控件库安装；本库只读 `c.Theme()`，不安装主题。
 
 ```go
 func (m *Model) View(c *ui.Context) {
-    theme.Apply(c)
-
     page.Page(c, func() {
         page.PageHeader(c, "Settings", "Manage appearance and downloads", nil)
 
         page.Section(c, "Appearance", "Theme and density", func() {
-            // mygoui 控件
+            // 原生 MyGo 控件或其他控件库控件
         })
 
         page.Section(c, "Downloads", "Concurrent transfers and folder", func() {
-            // mygoui 控件
+            // 原生 MyGo 控件或其他控件库控件
         })
     })
 }
@@ -61,7 +49,7 @@ func cardHeader(c *ui.Context) {
     layout.Row(c).Children(func() {
         text.Heading(c, "Repository")
         layout.Spacer(c)
-        mygoui.Button(c, mygoui.ButtonOptions{Label: "Refresh"})
+        ui.Button(c, "Refresh")
     })
 }
 ```
@@ -72,7 +60,7 @@ Row 默认的 `GapDefault` 仍然作用在 spacer 两侧。如果想让 spacer �
 layout.RowGap(c, layout.GapFlush(c)).Children(func() {
     text.Heading(c, "Repository")
     layout.Spacer(c)
-    mygoui.Button(c, mygoui.ButtonOptions{Label: "Refresh"})
+    ui.Button(c, "Refresh")
 })
 ```
 
@@ -84,9 +72,9 @@ layout.RowGap(c, layout.GapFlush(c)).Children(func() {
 layout.Row(c).Children(func() {
     text.Bold(c, "Search")
     ui.Column(c).Grow(1).MinWidth(0).Children(func() {
-        // mygoui 表单控件
+        // 原生 MyGo 控件或其他控件库的表单控件
     })
-    mygoui.Button(c, mygoui.ButtonOptions{Label: "Go"})
+    ui.Button(c, "Go")
 })
 ```
 
@@ -103,8 +91,8 @@ layout.Row(c).Justify(ui.SpaceBetween).Children(func() {
         ui.Badge(c, "12")
     })
     layout.RowTight(c).Children(func() {
-        mygoui.Button(c, mygoui.ButtonOptions{Label: "Filter"})
-        mygoui.Button(c, mygoui.ButtonOptions{Label: "New issue"})
+        ui.Button(c, "Filter")
+        ui.Button(c, "New issue")
     })
 })
 ```
@@ -117,8 +105,8 @@ layout.Row(c).Justify(ui.SpaceBetween).Children(func() {
 layout.Row(c).Children(func() {
     text.Meta(c, "Updated 2 hours ago")
     layout.Spacer(c)
-    mygoui.Button(c, mygoui.ButtonOptions{Label: "Cancel"})
-    mygoui.Button(c, mygoui.ButtonOptions{Label: "Save"})
+    ui.Button(c, "Cancel")
+    ui.Button(c, "Save")
 })
 ```
 
@@ -135,7 +123,7 @@ layout.Column(c).FillHeight().Children(func() {
     layout.Row(c).Children(func() {
         text.Meta(c, "Connected")
         layout.Spacer(c)
-        mygoui.Button(c, mygoui.ButtonOptions{Label: "Disconnect"})
+        ui.Button(c, "Disconnect")
     })
 })
 ```

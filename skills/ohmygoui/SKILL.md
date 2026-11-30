@@ -1,6 +1,6 @@
 ---
 name: ohmygoui
-description: "OhMyGoUi 设计基础层：MyGo GUI 的间距、Row/Column、Spacer、排版、圆角、SVG 图标和页面骨架；控件使用 mygoui。Build MyGo desktop GUI apps with the OhMyGoUi design foundation; widgets come from mygoui."
+description: "OhMyGoUi 设计基础层：MyGo GUI 的间距、Row/Column、Spacer、排版、圆角、SVG 图标和页面骨架；控件使用原生 MyGo 控件或其他控件库。Build MyGo desktop GUI apps with the OhMyGoUi design foundation; controls come from native MyGo or another widget library."
 ---
 
 # OhMyGoUi
@@ -11,7 +11,7 @@ description: "OhMyGoUi 设计基础层：MyGo GUI 的间距、Row/Column、Space
 
 | 需要 | 使用 |
 | --- | --- |
-| 按钮、卡片、表单、菜单、对话框、tabs、表格、toast | `github.com/Cyenoch/mygoui` |
+| 按钮、卡片、表单、菜单、对话框、tabs、表格、toast | 原生 MyGo 控件或其他控件库 |
 | 间距、Row/Column、Spacer、Divider、滚动容器 | `github.com/shuiping233/ohmygoui/layout` |
 | 标题、正文、Muted/Meta、链接、时间 | `github.com/shuiping233/ohmygoui/text` |
 | 圆角 token | `github.com/shuiping233/ohmygoui/style` |
@@ -25,23 +25,17 @@ description: "OhMyGoUi 设计基础层：MyGo GUI 的间距、Row/Column、Space
 
 ```sh
 go get github.com/shuiping233/ohmygoui@latest
-go get github.com/Cyenoch/mygoui@latest   # 需要控件时
 ```
+
+控件库按项目实际选择；本库不绑定任何控件库。
 
 ## 主题
 
-所有 helper 都读 `c.Theme()`。如果 app 使用 mygoui，在 view root、构建子元素之前调用 `theme.Apply(c)`：
+所有 helper 都读 `c.Theme()`。本库不安装主题。
 
-```go
-func (m *Model) View(c *ui.Context) {
-    theme.Apply(c)
-    page.Page(c, func() {
-        // ...
-    })
-}
-```
+如果宿主或控件库把主题写进 `c.Theme()`，间距、圆角、颜色和字号会自动跟随；没有安装主题时使用 MyGo 默认主题。
 
-不使用 mygoui 时，MyGo 默认主题可以直接工作。
+不要在库内缓存 theme，也不要调用 `c.SetTheme`。
 
 ## 布局
 
@@ -110,7 +104,7 @@ text.TimeMuted(c, updatedAt)
 
 字号档位：`Tiny` 0.75rem，`Small` 0.85rem，`Meta` 0.8rem，`Default` 1rem，`Heading` 1.1rem，`Subheading` 1.3rem，`Title` 1.6rem，`PageTitle` 1.8rem。
 
-不要在同一页混用 `ohmygoui/text` 的标题和 mygoui 的 `Typography` 标题；只选一套字号体系。
+不要在同一页混用 `ohmygoui/text` 的标题和控件库的排版标题；只选一套字号体系。
 
 ## 圆角
 
@@ -134,7 +128,7 @@ ui.Icon(c, svg.Close).FontSize(c.Theme().Space(3.5)).TextColor(c.Theme().TextMut
 
 - `svg.Parse(shapes)` 构造 24x24 Lucide 风格的图标。
 - `svg.RawSvgParse(source)` 解析完整 SVG 字符串。
-- 共享图标集之外的通用图标优先用 `mygoicons`，也就是 mygoui 使用的 Lucide 集合。
+- 共享图标集之外的通用图标可以用原生 `ui.SVG`、项目已有的图标库，或 `svg.RawSvgParse`。
 - app 自己的 icon 尺寸 helper 是 app 专属的，不要假设本库里有。
 
 ## 页面
@@ -143,7 +137,7 @@ ui.Icon(c, svg.Close).FontSize(c.Theme().Space(3.5)).TextColor(c.Theme().TextMut
 page.Page(c, func() {
     page.PageHeader(c, "Settings", "Manage the app", nil)
     page.Section(c, "Appearance", "Theme and density", func() {
-        // 这里放 mygoui 控件
+        // 这里放原生 MyGo 控件或其他控件库控件
     })
 })
 ```
@@ -156,13 +150,13 @@ page.Page(c, func() {
 
 ## 常见坑
 
-1. 不要往 `ohmygoui` 里加控件；控件用 mygoui。
+1. 不要往 `ohmygoui` 里加控件；控件用原生 MyGo 控件或其他控件库。
 2. `ui.Text` 一调用就创建并挂到父节点。不要同时创建标题的两个分支；用 `if`/`else` 只创建 `text.Bold` 或 `text.Muted` 其中一个。
 3. `Column` 默认横向拉伸子元素。需要子元素保持内容宽度时，用 `AlignItems(ui.Start)`。
 4. 不要硬编码颜色、圆角、字号或间距；用 `c.Theme()`、`text.*`、`style.*`、`layout.Gap*`。
-5. `layout` 和 `mygoui/layout` 同时存在；同时 import 时把 mygoui 的包命名为 `shell`。
+5. 如果控件库也有 `layout` 包（常见于窗口壳），同时 import 时用别名区分，例如 `shell`。
 6. 只有一个空位需要弹性时，不要用 `Justify(ui.SpaceBetween)`；用 `layout.Spacer(c)`。
-7. 不要假设 `ohmygoui/svg` 有所有图标；缺图标时用 `mygoicons`。
+7. 不要假设 `ohmygoui/svg` 有所有图标；缺图标时用原生 `ui.SVG`、项目已有图标库或 `svg.RawSvgParse`。
 
 ## 参考
 

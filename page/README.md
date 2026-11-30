@@ -1,6 +1,6 @@
 # page
 
-页面骨架和区块组合。它只负责页面级布局，不包含业务控件；按钮、卡片、表单等仍用 mygoui。
+页面骨架和区块组合。它只负责页面级布局，不包含业务控件；按钮、卡片、表单等仍用原生 MyGo 控件或其他控件库。
 
 ```go
 import "github.com/shuiping233/ohmygoui/page"

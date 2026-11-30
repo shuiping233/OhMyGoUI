@@ -1,6 +1,6 @@
 # OhMyGoUi API 参考
 
-所有函数都接收当前 build 的 `*ui.Context`。间距、字号和圆角都来自 `c.Theme()`；使用 mygoui 时，先在 view root 调用 `theme.Apply(c)`。
+所有函数都接收当前 build 的 `*ui.Context`。间距、字号和圆角都来自 `c.Theme()`。本库不安装主题；宿主或控件库把主题写进 `c.Theme()` 后，本库自动跟随。
 
 ## layout
 

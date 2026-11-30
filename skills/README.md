@@ -2,7 +2,7 @@
 
 OhMyGoUi 的 Agent Skills。
 
-- [ohmygoui](ohmygoui/SKILL.md)：设计基础层用法、布局模板和与 mygoui 的边界。
+- [ohmygoui](ohmygoui/SKILL.md)：设计基础层用法、布局模板和与原生 MyGo 控件/其他控件库的边界。
 
 安装到项目：
 

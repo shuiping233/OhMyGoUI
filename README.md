@@ -1,22 +1,22 @@
 # OhMyGoUi
 
-A small design foundation for MyGo GUI apps: spacing, typography, radius tokens, SVG icons and page scaffolding.
+MyGo GUI 应用的轻量设计基础层：间距、排版、圆角 token、SVG 图标和页面骨架。
 
-Module: `github.com/shuiping233/ohmygoui`
+模块：`github.com/shuiping233/ohmygoui`
 
-OhMyGoUi is **not** a widget library. Use the native MyGo controls or another widget library for buttons, cards, forms, overlays, tables and other controls. This module only owns the pieces every MyGo app needs but a widget library does not provide.
+OhMyGoUi **不是控件库**。按钮、卡片、表单、浮层、表格等控件使用原生 MyGo 控件或其他控件库。本库只负责每个 MyGo app 都需要、但控件库不一定提供的设计基础能力。
 
-## Packages
+## 包
 
-| Package | Contents |
+| 包 | 内容 |
 | --- | --- |
-| `layout` | Gap presets, Row/Column helpers, Spacer, Divider, scroll helpers |
-| `text` | Type scale, headings, muted/meta text, links, time |
-| `style` | Radius tokens derived from `c.Theme()` |
-| `svg` | Shared SVG icon set and parse helpers |
-| `page` | Page scaffolding, headers and section composition |
+| `layout` | 间距预设、Row/Column、Spacer、Divider、滚动容器 |
+| `text` | 字号层级、标题、Muted/Meta、链接、时间 |
+| `style` | 从 `c.Theme()` 派生的圆角 token |
+| `svg` | 共享 SVG 图标集和解析辅助函数 |
+| `page` | 页面骨架、页面标题和区块组合 |
 
-## Use
+## 使用
 
 ```go
 import (
@@ -28,26 +28,26 @@ import (
 )
 ```
 
-Every helper reads `c.Theme()`, so it follows whatever theme the host or widget library installs. This module never installs a theme.
+所有 helper 都读 `c.Theme()`，因此会跟随宿主或控件库安装的主题。本库自己不安装主题。
 
-## Agent skills
+## Agent Skills
 
-Install the OhMyGoUi guide into your coding agent:
+把 OhMyGoUi 指南安装到编码 agent：
 
 ```sh
 npx skills add shuiping233/ohmygoui
 ```
 
-Non-interactive:
+非交互安装：
 
 ```sh
 npx skills add shuiping233/ohmygoui --skill ohmygoui -y
 ```
 
-The skill covers the design foundation, layout recipes and the boundary against native MyGo controls and other widget libraries. Its body is written in Chinese for auditability; the description keeps English keywords for retrieval.
+Skill 覆盖设计基础层、布局模板，以及和原生 MyGo 控件/其他控件库的边界。正文为中文，方便审计；`description` 保留英文关键词，方便检索。
 
-## Links
+## 链接
 
-- [DESIGN.md](DESIGN.md): spacing, typography, radius and icon rules.
-- [AGENTS.md](AGENTS.md): development, test and version rules.
-- [docs/component-map.md](docs/component-map.md): what belongs here, what belongs to the widget layer, and what stays in the app.
+- [DESIGN.md](DESIGN.md)：间距、排版、圆角和图标规则。
+- [AGENTS.md](AGENTS.md)：开发、测试和版本规则。
+- [docs/component-map.md](docs/component-map.md)：本库、控件层和 app 各自负责什么。

@@ -30,6 +30,22 @@ import (
 
 Every helper reads `c.Theme()`, so it follows whatever theme the host installs. If the app calls `theme.Apply(c)` from mygoui, spacing, radius, colors and font size follow mygoui automatically.
 
+## Agent skills
+
+Install the OhMyGoUi guide into your coding agent:
+
+```sh
+npx skills add shuiping233/ohmygoui
+```
+
+Non-interactive:
+
+```sh
+npx skills add shuiping233/ohmygoui --skill ohmygoui -y
+```
+
+The skill covers the design foundation, layout recipes and the boundary against mygoui.
+
 ## Links
 
 - [DESIGN.md](DESIGN.md): spacing, typography, radius and icon rules.

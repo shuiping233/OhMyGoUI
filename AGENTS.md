@@ -56,6 +56,12 @@ examples/ 用法示例和截图
 - 破坏性变更优先用新的 module path `/v2` 或独立仓库，不同时维护两套。
 - GitHub 仓库名可以是 `OhMyGoUI`，module path 必须保持全小写 `github.com/shuiping233/ohmygoui`。
 
+## Skills
+
+- `skills/ohmygoui/SKILL.md` is the agent entry point.
+- When a package API changes, update the skill and `skills/ohmygoui/references/`.
+- The skill must state that widgets come from mygoui and that OhMyGoUi is not a widget library.
+
 ## 文档
 
 - 修改 API 时同步 `README.md`、`DESIGN.md` 和 `docs/`。

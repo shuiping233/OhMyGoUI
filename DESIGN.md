@@ -73,8 +73,12 @@ L2 角色：
 - 链接用 `text.Link` / `text.LinkAction`，不要手写 underline + color。
 - 页面标题统一用 `text`。不要在同一页混用控件库的排版标题层级，两套比例会打架。
 
-## 页面配方
+## 文案和时区
 
+- 本库不注册 i18n，不内置可见文案；调用方用自己的 i18n catalog 决定语言和文案。
+- `text.Time` 的 tooltip 默认使用 `time.Local`；指定时区时用 `text.FormatDateTimeZoneIn(at, loc)`。
+
+## 页面配方
 - 可滚动页面用 `page.Page` / `page.PageWidth`；填满高度的页面用 `page.PageFill` / `page.PageFillWidth`。
 - 页面默认 padding 上下 4、左右 8 个 `Space` 单位；内容最大宽度 `page.BigPagesMaxWidthPx`（1240 px）。
 - 页面标题用 `page.PageHeader`；页面区块用 `page.Section`。

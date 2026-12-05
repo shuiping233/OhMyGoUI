@@ -106,6 +106,12 @@ text.TimeMuted(c, updatedAt)
 
 不要在同一页混用 `ohmygoui/text` 的标题和控件库的排版标题；只选一套字号体系。
 
+## 文案和时区
+
+本库不注册 i18n，也不内置可见文案；所有文字由调用方传入，用自己的 i18n catalog 处理语言。
+
+`text.Time` 的 tooltip 默认使用 `time.Local`；需要指定时区时用 `text.FormatDateTimeZoneIn(at, loc)` 生成文本，再配合自己的文本/提示控件。
+
 ## 圆角
 
 ```go

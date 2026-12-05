@@ -95,6 +95,8 @@ func FormatDateTimeZone(at time.Time) string
 func FormatDateTimeZoneIn(at time.Time, loc *time.Location) string
 ```
 
+`Time` 的 tooltip 默认使用 `time.Local`；指定时区用 `FormatDateTimeZoneIn`。本库不注册 i18n，文案由调用方自己的 i18n catalog 提供。
+
 ## style
 
 ```go

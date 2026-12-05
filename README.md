@@ -30,6 +30,12 @@ import (
 
 所有 helper 都读 `c.Theme()`，因此会跟随宿主或控件库安装的主题。本库自己不安装主题。
 
+## 文案和时区
+
+OhMyGoUi 不注册 i18n，也不内置可见文案；页面文字由调用方用自己的 i18n catalog 提供。
+
+`text.Time` 的 tooltip 默认使用 `time.Local`；需要固定或切换时区时用 `text.FormatDateTimeZoneIn(at, loc)` 生成文本，再配合自己的文本/提示控件。
+
 ## Agent Skills
 
 把 OhMyGoUi 指南安装到编码 agent：

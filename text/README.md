@@ -36,6 +36,8 @@
 | `FormatDateTimeZone(at)` | 本地时区下带偏移和时区名的完整时间 |
 | `FormatDateTimeZoneIn(at, loc)` | 指定时区下带偏移和时区名的完整时间 |
 
+`Time` 的 tooltip 默认使用 `time.Local`；需要指定时区时用 `FormatDateTimeZoneIn`。本库不注册 i18n，可见文案由调用方传入。
+
 ```go
 text.PageTitle(c, i18n.T("settingsTitle"))
 text.Title(c, issue.Title)

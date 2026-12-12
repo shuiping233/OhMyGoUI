@@ -12,7 +12,7 @@ OhMyGoUi **不是控件库**。按钮、卡片、表单、浮层、表格等控�
 | --- | --- |
 | `layout` | 间距预设、Row/Column、Spacer、Divider、滚动容器 |
 | `text` | 字号层级、标题、Muted/Meta、链接、时间 |
-| `style` | 从 `c.Theme()` 派生的圆角 token |
+| `style` | 从当前主题派生的圆角 token |
 | `svg` | 共享 SVG 图标集和解析辅助函数 |
 | `page` | 页面骨架、页面标题和区块组合 |
 
@@ -20,6 +20,9 @@ OhMyGoUi **不是控件库**。按钮、卡片、表单、浮层、表格等控�
 
 ```go
 import (
+    s "github.com/egoist/mygo/style"
+    "github.com/egoist/mygo/ui"
+
     "github.com/shuiping233/ohmygoui/layout"
     "github.com/shuiping233/ohmygoui/page"
     "github.com/shuiping233/ohmygoui/style"
@@ -28,7 +31,15 @@ import (
 )
 ```
 
-所有 helper 都读 `c.Theme()`，因此会跟随宿主或控件库安装的主题。本库自己不安装主题。
+所有 helper 都不接收 `*ui.Context`。颜色使用 `s.Palette`；间距、字号和圆角由 helper 从当前主题派生。本库自己不安装主题。
+
+```go
+layout.Row().Style(s.Gap(layout.GapDefault())).Children(func() {
+    text.Bold("Title")
+    layout.Spacer()
+    ui.Button("Save")
+})
+```
 
 ## 文案和时区
 

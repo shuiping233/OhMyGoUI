@@ -14,12 +14,12 @@ func TestRadiusLevels(t *testing.T) {
 		media   float32
 		pill    float32
 	)
-	tt := ui.NewTester(func(c *ui.Context) {
-		base = c.Theme().Radius
-		control = DefaultRadius(c)
-		overlay = OverlayRadius(c)
-		media = MediaRadius(c)
-		pill = PillRadius(c)
+	tt := ui.NewTester(func() {
+		base = theme().Radius
+		control = DefaultRadius()
+		overlay = OverlayRadius()
+		media = MediaRadius()
+		pill = PillRadius()
 	}, 100, 100)
 	tt.Frame()
 
@@ -34,5 +34,8 @@ func TestRadiusLevels(t *testing.T) {
 	}
 	if pill != 999 {
 		t.Fatalf("pill radius = %v, want 999", pill)
+	}
+	if u := tt.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked reads: %v", u)
 	}
 }

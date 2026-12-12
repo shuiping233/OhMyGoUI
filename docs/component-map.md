@@ -25,7 +25,7 @@ app / feature
 | Markdown、Diff、JSON、Log 查看器 | 控件库或 app | 不重复实现 |
 | ImageViewer、Sheet、Drawer、Popover | 原生 MyGo 控件或其他控件库 | 不重复实现 |
 | 窗口壳 Scaffold/TitleBar/SplitView | 原生 MyGo 控件或其他控件库 | 同时 import 时用别名区分 |
-| 主题 token、locale | 宿主或控件库 | 本库只读 `c.Theme()` |
+| 主题 token、locale | 宿主或控件库 | 本库颜色用 `s.Palette`，间距/字号/圆角从当前主题派生 |
 | GitHub issue/PR/repo/commit 行 | app `src/component` | 业务组件，不进基础库 |
 | OAuth、secret、下载任务、GitHub 筛选 | app | 业务逻辑 |
 | Markdown 编辑器、上传、草稿 | app | 业务逻辑 |
@@ -35,7 +35,7 @@ app / feature
 ## 规则
 
 1. **不往 OhMyGoUi 加控件。** 需要按钮、卡片、表单、浮层时先用原生 MyGo 控件或其他控件库。
-2. **不 import 任何控件库。** 本库只读 `c.Theme()`；宿主或控件库安装主题后自动跟随。
+2. **不 import 任何控件库。** 本库颜色用 `s.Palette`，间距/字号/圆角从当前主题派生；宿主或控件库安装主题后自动跟随。
 3. **通用控件缺失时**：优先在所用的控件库里补，或临时留在 app，不要复制到本库。
 4. **业务组件留在 app。** GitHub 行、认证、上传、下载、筛选都不进本库。
 5. **图标分两层。** 项目通用/GitHub 图标放 `ohmygoui/svg`；其他图标用原生 `ui.SVG`、项目已有图标库或 `svg.RawSvgParse`；app logo 留在 app。

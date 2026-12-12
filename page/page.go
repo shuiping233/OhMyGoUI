@@ -2,6 +2,7 @@
 package page
 
 import (
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
 	"github.com/shuiping233/ohmygoui/layout"
@@ -16,77 +17,83 @@ const (
 	pagePaddingXUnits = 8
 )
 
+func theme() *ui.Theme {
+	return ui.Untrack(func() *ui.Theme { return ui.Current().Theme() })
+}
+
 // Page is a scrolling page with the default maximum content width.
-func Page(c *ui.Context, body func()) ui.Element {
-	return page(c, 0, body)
+func Page(body func()) ui.Element {
+	return page(0, body)
 }
 
 // PageWidth is a scrolling page with an explicit maximum content width.
-func PageWidth(c *ui.Context, maxWidth float32, body func()) ui.Element {
-	return page(c, maxWidth, body)
+func PageWidth(maxWidth float32, body func()) ui.Element {
+	return page(maxWidth, body)
 }
 
 // PageFill is a page that fills the remaining height without scrolling.
-func PageFill(c *ui.Context, body func()) ui.Element {
-	t := c.Theme()
-	return layout.Column(c).Grow(1).MinHeight(0).FillWidth().
-		Padding(t.Space(pagePaddingYUnits), t.Space(pagePaddingXUnits), t.Space(pagePaddingYUnits), t.Space(pagePaddingXUnits)).
-		Children(body)
+func PageFill(body func()) ui.Element {
+	return layout.Column().Style(
+		s.Grow(1), s.MinHeight(0), s.Width(s.Fill),
+		s.Padding(theme().Space(pagePaddingYUnits), theme().Space(pagePaddingXUnits), theme().Space(pagePaddingYUnits), theme().Space(pagePaddingXUnits)),
+	).Children(body)
 }
 
 // PageFillWidth is a non-scrolling page with a centered maximum content width.
-func PageFillWidth(c *ui.Context, maxWidth float32, body func()) ui.Element {
-	t := c.Theme()
-	return ui.Column(c).Grow(1).MinHeight(0).FillWidth().
-		Padding(t.Space(pagePaddingYUnits), t.Space(pagePaddingXUnits), t.Space(pagePaddingYUnits), t.Space(pagePaddingXUnits)).
-		Children(func() {
-			ui.Column(c).Grow(1).MinHeight(0).FillWidth().
-				MaxWidth(maxWidth).Margin(0, ui.Auto).
-				Gap(layout.GapLoose(c)).Children(body)
-		})
+func PageFillWidth(maxWidth float32, body func()) ui.Element {
+	return ui.Column().Style(
+		s.Grow(1), s.MinHeight(0), s.Width(s.Fill),
+		s.Padding(theme().Space(pagePaddingYUnits), theme().Space(pagePaddingXUnits), theme().Space(pagePaddingYUnits), theme().Space(pagePaddingXUnits)),
+	).Children(func() {
+		ui.Column().Style(
+			s.Grow(1), s.MinHeight(0), s.Width(s.Fill),
+			s.MaxWidth(maxWidth), s.Margin(0, s.AutoMargin),
+			s.Gap(layout.GapLoose()),
+		).Children(body)
+	})
 }
 
 // PageHeader is a page title with an optional subtitle and action row.
-func PageHeader(c *ui.Context, title, subtitle string, actions func()) ui.Element {
-	root := layout.RowGap(c, layout.GapSection(c))
+func PageHeader(title, subtitle string, actions func()) ui.Element {
+	root := layout.RowGap(layout.GapSection())
 	root.Children(func() {
-		ui.Column(c).Grow(1).Gap(layout.GapTight(c)).Children(func() {
-			text.PageTitle(c, title)
+		ui.Column().Style(s.Grow(1), s.Gap(layout.GapTight())).Children(func() {
+			text.PageTitle(title)
 			if subtitle != "" {
-				text.Muted(c, subtitle)
+				text.Muted(subtitle)
 			}
 		})
 		if actions != nil {
-			ui.Row(c).Shrink(0).Gap(layout.GapDefault(c)).Children(actions)
+			ui.Row().Style(s.NoShrink(true), s.Gap(layout.GapDefault())).Children(actions)
 		}
 	})
 	return root
 }
 
 // Section is a titled page block with optional description and body.
-func Section(c *ui.Context, title, subtitle string, body func()) ui.Element {
-	root := layout.Column(c)
+func Section(title, subtitle string, body func()) ui.Element {
+	root := layout.Column()
 	root.Children(func() {
-		text.Heading(c, title)
+		text.Heading(title)
 		if subtitle != "" {
-			text.Description(c, subtitle)
+			text.Description(subtitle)
 		}
 		body()
 	})
 	return root
 }
 
-func page(c *ui.Context, maxWidth float32, body func()) ui.Element {
-	t := c.Theme()
-	return ui.Scroll(c).Grow(1).
-		Padding(t.Space(pagePaddingYUnits), t.Space(pagePaddingXUnits), t.Space(pagePaddingYUnits), t.Space(pagePaddingXUnits)).
-		Children(func() {
-			col := ui.Column(c).FillWidth()
-			if maxWidth > 0 {
-				col = col.MaxWidth(maxWidth)
-			} else {
-				col = col.MaxWidth(BigPagesMaxWidthPx)
-			}
-			col.Margin(0, ui.Auto).Gap(layout.GapPage(c)).Children(body)
-		})
+func page(maxWidth float32, body func()) ui.Element {
+	colStyle := s.Of(s.Width(s.Fill), s.Margin(0, s.AutoMargin), s.Gap(layout.GapPage()))
+	if maxWidth > 0 {
+		colStyle = s.Of(colStyle, s.MaxWidth(maxWidth))
+	} else {
+		colStyle = s.Of(colStyle, s.MaxWidth(BigPagesMaxWidthPx))
+	}
+	return ui.ScrollView().Style(
+		s.Grow(1),
+		s.Padding(theme().Space(pagePaddingYUnits), theme().Space(pagePaddingXUnits), theme().Space(pagePaddingYUnits), theme().Space(pagePaddingXUnits)),
+	).Children(func() {
+		ui.Column().Style(colStyle).Children(body)
+	})
 }

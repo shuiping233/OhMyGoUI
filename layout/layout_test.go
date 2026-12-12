@@ -7,57 +7,64 @@ import (
 )
 
 func TestRowAndColumnRenderChildren(t *testing.T) {
-	tt := ui.NewTester(func(c *ui.Context) {
-		Column(c).Children(func() {
-			Row(c).Children(func() {
-				ui.Text(c, "left")
-				ui.Text(c, "right")
+	tt := ui.NewTester(func() {
+		Column().Children(func() {
+			Row().Children(func() {
+				ui.Text("left")
+				ui.Text("right")
 			})
-			Divider(c)
+			Divider()
 		})
 	}, 200, 120)
 	tt.Frame()
 	if !tt.HasText("left") || !tt.HasText("right") {
 		t.Fatalf("texts = %v", tt.Texts())
 	}
+	if u := tt.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked reads: %v", u)
+	}
 }
 
 func TestGapRolesReferenceTiers(t *testing.T) {
-	ui.NewTester(func(c *ui.Context) {
-		if GapFlush(c) != 0 {
+	tt := ui.NewTester(func() {
+		if GapFlush() != 0 {
 			t.Fatal("GapFlush should be zero")
 		}
-		if GapControl(c) != GapDefault(c) {
+		if GapControl() != GapDefault() {
 			t.Fatal("GapControl should use GapDefault")
 		}
-		if GapListRow(c) != GapLoose(c) {
+		if GapListRow() != GapLoose() {
 			t.Fatal("GapListRow should use GapLoose")
 		}
-		if GapMenu(c) != GapDefault(c) {
+		if GapMenu() != GapDefault() {
 			t.Fatal("GapMenu should use GapDefault")
 		}
-		if GapCard(c) != GapSection(c) {
+		if GapCard() != GapSection() {
 			t.Fatal("GapCard should use GapSection")
 		}
-	}, 10, 10).Frame()
+	}, 10, 10)
+	tt.Frame()
+	if u := tt.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked reads: %v", u)
+	}
 }
 
 func TestGapTiersAndFlexContainersRender(t *testing.T) {
-	tt := ui.NewTester(func(c *ui.Context) {
-		ColumnGap(c, GapSection(c)).Children(func() {
-			RowGap(c, GapHair(c)).Children(func() {
-				ui.Text(c, "a")
-				ui.Text(c, "b")
+	tt := ui.NewTester(func() {
+		ColumnGap(GapSection()).Children(func() {
+			RowGap(GapHair()).Children(func() {
+				ui.Text("a")
+				ui.Text("b")
 			})
-			RowGap(c, GapSection(c)).Children(func() {
-				ui.Text(c, "c")
-				ui.Text(c, "d")
+			RowGap(GapSection()).Children(func() {
+				ui.Text("c")
+				ui.Text("d")
 			})
-			FlexRow(c, GapTight(c)).Children(func() {
-				ui.Text(c, "flex row")
+			FlexRow(GapTight()).Children(func() {
+				ui.Text("flex row")
 			})
-			FillColumn(c, GapDefault(c)).Children(func() {
-				ui.Text(c, "fill column")
+			FillColumn(GapDefault()).Children(func() {
+				ui.Text("fill column")
 			})
 		})
 	}, 400, 240)
@@ -85,5 +92,8 @@ func TestGapTiersAndFlexContainersRender(t *testing.T) {
 	}
 	if sectionRight.X-section.X <= hairRight.X-hair.X {
 		t.Fatalf("GapSection should be larger than GapHair")
+	}
+	if u := tt.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked reads: %v", u)
 	}
 }

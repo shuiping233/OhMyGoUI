@@ -31,75 +31,80 @@ go get github.com/shuiping233/ohmygoui@latest
 
 ## 主题
 
-所有 helper 都读 `c.Theme()`。本库不安装主题。
+本库不接收 `*ui.Context`，也不安装主题。
 
-如果宿主或控件库把主题写进 `c.Theme()`，间距、圆角、颜色和字号会自动跟随；没有安装主题时使用 MyGo 默认主题。
-
-不要在库内缓存 theme，也不要调用 `c.SetTheme`。
+- 颜色用 `s.Palette`，跟随当前主题。
+- 间距、字号和圆角由 helper 从当前主题派生；不要自己缓存 theme，也不要调用 `c.SetTheme`。
 
 ## 布局
 
-间距是函数，不是常量：
+间距是函数，不是常量。布局属性用 `s` 设置：
 
 ```go
-layout.Row(c).Gap(layout.GapDefault(c))
+import s "github.com/egoist/mygo/style"
+
+layout.Row().Style(s.Gap(layout.GapDefault())).Children(func() {
+    text.Bold("Title")
+    layout.Spacer()
+    ui.Button("Save")
+})
 ```
 
-- L1 松紧：`GapFlush`、`GapHair`、`GapTight`、`GapCompact`、`GapDefault`、`GapLoose`。
-- L2 角色：`GapControl`、`GapListRow`、`GapMenu`、`GapCard`、`GapSection`、`GapPage`。
+- L1 松紧：`GapFlush()`、`GapHair()`、`GapTight()`、`GapCompact()`、`GapDefault()`、`GapLoose()`。
+- L2 角色：`GapControl()`、`GapListRow()`、`GapMenu()`、`GapCard()`、`GapSection()`、`GapPage()`。
 
 容器：
 
-- `layout.Row` / `layout.Column` 默认使用 `GapDefault`。
-- `RowTight`、`RowLoose`、`RowGap`、`WrapRow`。
-- `ColumnTight`、`ColumnLoose`、`ColumnGap`。
-- `FlexRow`、`FlexColumn`、`FillRow`、`FillColumn`、`ScrollFill`、`Divider`。
+- `layout.Row()` / `layout.Column()` 默认使用 `GapDefault()`。
+- `RowTight()`、`RowLoose()`、`RowGap()`、`WrapRow()`。
+- `ColumnTight()`、`ColumnLoose()`、`ColumnGap()`。
+- `FlexRow()`、`FlexColumn()`、`FillRow()`、`FillColumn()`、`ScrollFill()`、`Divider()`。
 
 对齐默认值很重要：
 
-- `ui.Row` 默认 `AlignItems(ui.Center)`。
-- `ui.Column` 默认 `AlignItems(ui.Stretch)`。
-- 需要子元素保持内容宽度时，用 `ui.Column(c).AlignItems(ui.Start)`。
-- `AlignSelf` 可以只覆盖某一个子元素。
+- `ui.Row()` 默认 `s.Align(s.Center)`。
+- `ui.Column()` 默认 `s.Align(s.Stretch)`。
+- 需要子元素保持内容宽度时，用 `ui.Column().Style(s.Align(s.Start))`。
+- `s.AlignSelf(...)` 可以只覆盖某一个子元素。
 
 ### Spacer
 
-`layout.Spacer(c)` 是一个吸收主轴剩余空间的空元素。
+`layout.Spacer()` 是一个吸收主轴剩余空间的空元素。
 
 ```go
-layout.Row(c).Children(func() {
-    text.Heading(c, "Notifications")
-    layout.Spacer(c)
-    ui.Button(c, "Mark all read")
+layout.Row().Children(func() {
+    text.Heading("Notifications")
+    layout.Spacer()
+    ui.Button("Mark all read")
 })
 ```
 
 ```go
-layout.Column(c).FillHeight().Children(func() {
+layout.Column().Style(s.Height(s.Fill)).Children(func() {
     header()
-    layout.Spacer(c)
+    layout.Spacer()
     footer()
 })
 ```
 
 使用规则：
 
-- 只有一个空位需要弹性：`Spacer`。
-- 所有子元素之间都要均分空余：`.Justify(ui.SpaceBetween)`。
-- 中间有内容且内容要占满：中间元素 `.Grow(1).MinWidth(0)`。
+- 只有一个空位需要弹性：`Spacer()`。
+- 所有子元素之间都要均分空余：`.Style(s.Justify(s.SpaceBetween))`。
+- 中间有内容且内容要占满：中间元素 `.Style(s.Grow(1), s.MinWidth(0))`。
 - 固定间距：`Gap*`。
 
-不要用 `ui.Box(c).Grow(1)` 充当 spacer；用 `layout.Spacer(c)`。
+不要用 `ui.Box().Style(s.Grow(1))` 充当 spacer；用 `layout.Spacer()`。
 
 ## 排版
 
 ```go
-text.PageTitle(c, "Settings")
-text.Heading(c, "Appearance")
-text.Default(c, body)
-text.Muted(c, description)
-text.Meta(c, "12 comments")
-text.TimeMuted(c, updatedAt)
+text.PageTitle("Settings")
+text.Heading("Appearance")
+text.Default(body)
+text.Muted(description)
+text.Meta("12 comments")
+text.TimeMuted(updatedAt)
 ```
 
 字号档位：`Tiny` 0.75rem，`Small` 0.85rem，`Meta` 0.8rem，`Default` 1rem，`Heading` 1.1rem，`Subheading` 1.3rem，`Title` 1.6rem，`PageTitle` 1.8rem。
@@ -115,21 +120,21 @@ text.TimeMuted(c, updatedAt)
 ## 圆角
 
 ```go
-row.Radius(style.DefaultRadius(c))
-panel.Radius(style.OverlayRadius(c))
-image.Radius(style.MediaRadius(c))
-badge.Radius(style.PillRadius(c))
+row.Style(s.Radius(style.DefaultRadius()))
+panel.Style(s.Radius(style.OverlayRadius()))
+image.Style(s.Radius(style.MediaRadius()))
+badge.Style(s.Radius(style.PillRadius()))
 ```
 
-不要硬编码 `Radius(12)` 或 `Radius(999)`。
+不要硬编码 `s.Radius(12)` 或 `s.Radius(999)`。
 
 ## 图标
 
 `svg` 导出共享的 `*ui.SVG` 和解析 helper：
 
 ```go
-ui.Icon(c, svg.Search).FontSize(c.Theme().Space(4))
-ui.Icon(c, svg.Close).FontSize(c.Theme().Space(3.5)).TextColor(c.Theme().TextMuted)
+ui.Icon(svg.Search).Style(s.FontSize(16))
+ui.Icon(svg.Close).Style(s.FontSize(14), s.TextColor(s.Palette.TextMuted))
 ```
 
 - `svg.Parse(shapes)` 构造 24x24 Lucide 风格的图标。
@@ -140,9 +145,9 @@ ui.Icon(c, svg.Close).FontSize(c.Theme().Space(3.5)).TextColor(c.Theme().TextMut
 ## 页面
 
 ```go
-page.Page(c, func() {
-    page.PageHeader(c, "Settings", "Manage the app", nil)
-    page.Section(c, "Appearance", "Theme and density", func() {
+page.Page(func() {
+    page.PageHeader("Settings", "Manage the app", nil)
+    page.Section("Appearance", "Theme and density", func() {
         // 这里放原生 MyGo 控件或其他控件库控件
     })
 })
@@ -157,11 +162,11 @@ page.Page(c, func() {
 ## 常见坑
 
 1. 不要往 `ohmygoui` 里加控件；控件用原生 MyGo 控件或其他控件库。
-2. `ui.Text` 一调用就创建并挂到父节点。不要同时创建标题的两个分支；用 `if`/`else` 只创建 `text.Bold` 或 `text.Muted` 其中一个。
-3. `Column` 默认横向拉伸子元素。需要子元素保持内容宽度时，用 `AlignItems(ui.Start)`。
-4. 不要硬编码颜色、圆角、字号或间距；用 `c.Theme()`、`text.*`、`style.*`、`layout.Gap*`。
+2. `ui.Text` 一调用就创建并挂到父节点。不要同时创建标题的两个分支；静态分支用 `if`/`else` 只创建 `text.Bold` 或 `text.Muted` 其中一个，会变化的分支用 `ui.Show`。
+3. `Column` 默认横向拉伸子元素。需要子元素保持内容宽度时，用 `.Style(s.Align(s.Start))`。
+4. 不要硬编码颜色、圆角、字号或间距；用 `s.Palette`、`text.*`、`style.*`、`layout.Gap*`。
 5. 如果控件库也有 `layout` 包（常见于窗口壳），同时 import 时用别名区分，例如 `shell`。
-6. 只有一个空位需要弹性时，不要用 `Justify(ui.SpaceBetween)`；用 `layout.Spacer(c)`。
+6. 只有一个空位需要弹性时，不要用 `s.Justify(s.SpaceBetween)`；用 `layout.Spacer()`。
 7. 不要假设 `ohmygoui/svg` 有所有图标；缺图标时用原生 `ui.SVG`、项目已有图标库或 `svg.RawSvgParse`。
 
 ## 参考

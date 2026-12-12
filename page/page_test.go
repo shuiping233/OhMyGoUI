@@ -7,11 +7,11 @@ import (
 )
 
 func TestPageHeaderAndSectionRender(t *testing.T) {
-	tt := ui.NewTester(func(c *ui.Context) {
-		Page(c, func() {
-			PageHeader(c, "Title", "Subtitle", nil)
-			Section(c, "Section", "Description", func() {
-				ui.Text(c, "body")
+	tt := ui.NewTester(func() {
+		Page(func() {
+			PageHeader("Title", "Subtitle", nil)
+			Section("Section", "Description", func() {
+				ui.Text("body")
 			})
 		})
 	}, 640, 480)
@@ -20,5 +20,8 @@ func TestPageHeaderAndSectionRender(t *testing.T) {
 		if !tt.HasText(want) {
 			t.Fatalf("%q not rendered: %v", want, tt.Texts())
 		}
+	}
+	if u := tt.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked reads: %v", u)
 	}
 }

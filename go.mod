@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/dustin/go-humanize v1.1.0
-	github.com/egoist/mygo v0.10.0
+	github.com/egoist/mygo v1.0.0-beta.12
 )
 
 require (

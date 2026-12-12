@@ -3,15 +3,16 @@ package layout
 import (
 	"testing"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
 func TestSpacerPushesRowEdges(t *testing.T) {
-	tt := ui.NewTester(func(c *ui.Context) {
-		RowGap(c, GapFlush(c)).FillWidth().Children(func() {
-			ui.Text(c, "start")
-			Spacer(c)
-			ui.Text(c, "end")
+	tt := ui.NewTester(func() {
+		RowGap(GapFlush()).Style(s.Width(s.Fill)).Children(func() {
+			ui.Text("start")
+			Spacer()
+			ui.Text("end")
 		})
 	}, 400, 100)
 	tt.Frame()
@@ -30,14 +31,17 @@ func TestSpacerPushesRowEdges(t *testing.T) {
 	if end.X < 300 {
 		t.Fatalf("end x = %.2f, want near the right edge", end.X)
 	}
+	if u := tt.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked reads: %v", u)
+	}
 }
 
 func TestSpacerPushesColumnEdges(t *testing.T) {
-	tt := ui.NewTester(func(c *ui.Context) {
-		ColumnGap(c, GapFlush(c)).FillHeight().Children(func() {
-			ui.Text(c, "top")
-			Spacer(c)
-			ui.Text(c, "bottom")
+	tt := ui.NewTester(func() {
+		ColumnGap(GapFlush()).Style(s.Height(s.Fill)).Children(func() {
+			ui.Text("top")
+			Spacer()
+			ui.Text("bottom")
 		})
 	}, 200, 300)
 	tt.Frame()
@@ -55,5 +59,8 @@ func TestSpacerPushesColumnEdges(t *testing.T) {
 	}
 	if bottom.Y < 200 {
 		t.Fatalf("bottom y = %.2f, want near the bottom edge", bottom.Y)
+	}
+	if u := tt.Untracked(); len(u) > 0 {
+		t.Fatalf("untracked reads: %v", u)
 	}
 }

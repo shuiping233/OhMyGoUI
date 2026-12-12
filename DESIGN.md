@@ -9,7 +9,7 @@ OhMyGoUi 是设计基础层，不是控件库。它统一“间距、排版、�
 - 只放跨 app 复用的设计基础代码：间距、排版、圆角、图标、页面骨架。
 - 不新增控件。按钮、卡片、表单、浮层、表格、导航等一律用原生 MyGo 控件或其他控件库。
 - 不 import 任何控件库，也不 import 任何 app 代码。
-- 只依赖 `github.com/egoist/mygo/ui` 和必要的纯工具库（如 `go-humanize`）。
+- 只依赖 `github.com/egoist/mygo/ui`、`github.com/egoist/mygo/style` 和必要的纯工具库（如 `go-humanize`）。
 - 不访问网络、磁盘或应用状态，不启动 goroutine。
 - 不把 GitHub 业务组件、OAuth 流程、下载任务等放进本库。
 
@@ -29,31 +29,33 @@ OhMyGoUi 是设计基础层，不是控件库。它统一“间距、排版、�
 
 ## 间距
 
-一切间距用 `c.Theme().Space(n)`，通过 `layout` 的预设取值，不写裸数字。
+一切间距用 `layout` 的预设取值，不写裸数字。需要特殊值时从当前主题的 `Space` 派生。
 
 L1 紧密度：
 
 | 函数 | 单位 | 用途 |
 | --- | --- | --- |
-| `GapFlush` | 0 | 贴边、无缝拼接 |
-| `GapHair` | 0.5 | 图标与角标 |
-| `GapTight` | 1 | 同一语义组内部 |
-| `GapCompact` | 1.5 | 紧凑控件内部 |
-| `GapDefault` | 2 | Row / Column 默认 |
-| `GapLoose` | 3 | 列表行、卡片内部块 |
+| `GapFlush()` | 0 | 贴边、无缝拼接 |
+| `GapHair()` | 0.5 | 图标与角标 |
+| `GapTight()` | 1 | 同一语义组内部 |
+| `GapCompact()` | 1.5 | 紧凑控件内部 |
+| `GapDefault()` | 2 | Row / Column 默认 |
+| `GapLoose()` | 3 | 列表行、卡片内部块 |
 
 L2 角色：
 
 | 函数 | 默认值 | 用途 |
 | --- | --- | --- |
-| `GapControl` | `GapDefault` | 控件之间 |
-| `GapListRow` | `GapLoose` | 列表行之间 |
-| `GapMenu` | `GapDefault` | 菜单项之间 |
-| `GapCard` | `GapSection` | 卡片内容块之间 |
-| `GapSection` | 4 | 页面区块之间 |
-| `GapPage` | 6 | 页面大区块之间 |
+| `GapControl()` | `GapDefault()` | 控件之间 |
+| `GapListRow()` | `GapLoose()` | 列表行之间 |
+| `GapMenu()` | `GapDefault()` | 菜单项之间 |
+| `GapCard()` | `GapSection()` | 卡片内容块之间 |
+| `GapSection()` | 4 | 页面区块之间 |
+| `GapPage()` | 6 | 页面大区块之间 |
 
-`GapTight` / `GapCompact` 只用于同一语义组内部，不要作为页面或列表的默认间距。L2 优先引用 L1；确实独特的角色才直接写 `c.Theme().Space(...)`。
+`GapTight()` / `GapCompact()` 只用于同一语义组内部，不要作为页面或列表的默认间距。L2 优先引用 L1；确实独特的角色才直接从当前主题的 `Space` 取值。
+
+间距属性统一通过 `s.Gap(...)`、`s.Padding(...)` 设置，不再使用链式 `.Gap(...)` / `.Padding(...)`。
 
 ## 排版
 
@@ -79,28 +81,29 @@ L2 角色：
 - `text.Time` 的 tooltip 默认使用 `time.Local`；指定时区时用 `text.FormatDateTimeZoneIn(at, loc)`。
 
 ## 页面配方
+
 - 可滚动页面用 `page.Page` / `page.PageWidth`；填满高度的页面用 `page.PageFill` / `page.PageFillWidth`。
 - 页面默认 padding 上下 4、左右 8 个 `Space` 单位；内容最大宽度 `page.BigPagesMaxWidthPx`（1240 px）。
 - 页面标题用 `page.PageHeader`；页面区块用 `page.Section`。
 - 页面内部再按 `layout.Row` / `layout.Column` 组织；控件用原生 MyGo 控件或其他控件库。
-- 不要自己拼 Scroll + Padding + MaxWidth；需要不同宽度时用 `PageWidth` / `PageFillWidth`。
+- 不要自己拼 ScrollView + Padding + MaxWidth；需要不同宽度时用 `PageWidth` / `PageFillWidth`。
 
 ## 圆角
 
 | 函数 | 取值 | 用途 |
 | --- | --- | --- |
-| `DefaultRadius` | `c.Theme().Radius` | 控件、列表行、卡片 |
-| `OverlayRadius` | `Radius + 6` | dialog、hover card、flyout |
-| `MediaRadius` | `Radius - 2` | 图片、视频、媒体小控件 |
-| `PillRadius` | `999` | 标签、圆点、胶囊 |
+| `DefaultRadius()` | 当前主题的 `Radius` | 控件、列表行、卡片 |
+| `OverlayRadius()` | `Radius + 6` | dialog、hover card、flyout |
+| `MediaRadius()` | `Radius - 2` | 图片、视频、媒体小控件 |
+| `PillRadius()` | `999` | 标签、圆点、胶囊 |
 
-不写 `Radius(12)`、`Radius(999)`，也不要用 `t.Space(n)` 充当圆角。
+不写 `s.Radius(12)`、`s.Radius(999)`，也不要用 `Space` 充当圆角。
 
 ## 图标
 
 `svg` 包提供共享 SVG 和 `Parse` / `RawSvgParse`。
 
-尺寸用 `ui.Icon(c, icon).FontSize(c.Theme().Space(n))`：
+尺寸用 `ui.Icon(icon).Style(s.FontSize(...))`：
 
 | n | 默认 DIP | 用途 |
 | --- | ---: | --- |
@@ -117,19 +120,18 @@ L2 角色：
 
 ## 主题
 
-- 所有尺寸、颜色、间距从 `c.Theme()` 读取，不写死。
-- 不缓存 theme，不调用 `c.SetTheme`，不维护第二套全局主题。
+- 颜色用 `s.Palette`，不写死。
+- 间距、字号和圆角由 helper 从当前主题派生；不要缓存 theme，不调用 `c.SetTheme`，不维护第二套全局主题。
 - 宿主或控件库没有安装主题时：跟随 MyGo 默认主题。
-- 宿主或控件库把主题写进 `c.Theme()` 时：本库自动跟随它的 spacing、radius、颜色和字号。
 - `style` 只是语义门面。如果控件库的圆角档位变化，优先调整 `style` 的偏移，不要在调用点写死。
 
 ## 组合规则
 
 - 页面骨架：`page.Page` / `page.PageFill` / `page.PageHeader` / `page.Section`。
 - 页面内部布局：`layout.Row` / `layout.Column` + `Gap*`。
-- 两端对齐：`layout.Row(c).Justify(ui.SpaceBetween)` / `layout.Column(c).Justify(ui.SpaceBetween)`。
-- 单点弹性空位：`layout.Spacer(c)`。
-- 中间内容占满：中间元素 `.Grow(1).MinWidth(0)`，不要用空 Box 代替。
+- 两端对齐：`layout.Row().Style(s.Justify(s.SpaceBetween))` / `layout.Column().Style(s.Justify(s.SpaceBetween))`。
+- 单点弹性空位：`layout.Spacer()`。
+- 中间内容占满：中间元素 `.Style(s.Grow(1), s.MinWidth(0))`，不要用空 Box 代替。
 - 控件：原生 MyGo 控件或其他控件库的 `Button`、`Card`、`Form`、`Overlay`、`Navigation`。
 - 页面标题与正文：`text`。
 - 圆角与图标：`style` / `svg`。
@@ -137,21 +139,21 @@ L2 角色：
 
 ## API 约定
 
-- 函数第一个参数是 `*ui.Context`，返回 `ui.Element` 或 `float32`。
+- 函数不接收 `*ui.Context`，返回 `ui.Element` 或 `float32`。
 - 导出 API 必须有 Go doc 注释。内部实现不写解释性注释，除非是代码无法表达的坑点或外置条件。
 - 不引入包级可变状态。
-- 不手动调用 `Key()`；列表身份由调用方用 `ui.ListState.Key` 管理。
+- 不手动调用 `Key()`；列表身份由调用方用 `ui.List` / `ui.For` 的 key 管理。
 - 图标参数用 `*ui.SVG`，调用方必须能覆盖默认值。
 - 不新增 IO、网络或磁盘访问。
 - 不在库里打印日志。
 
 ## AI 检查清单
 
-1. 页面骨架是否用 `page.*`，而不是自己拼 Scroll + Padding + MaxWidth？
+1. 页面骨架是否用 `page.*`，而不是自己拼 ScrollView + Padding + MaxWidth？
 2. 间距是不是取自 `layout.Gap*`，而不是手写数字？
 3. 字号是否来自 `text.*`，页面是否只有一个 `PageTitle`？
 4. 圆角是否来自 `style.*`，没有裸写 `Radius`？
-5. 图标尺寸是否用 `ui.Icon` + `Theme().Space`，和当前控件库是否一致？
+5. 图标尺寸是否用 `ui.Icon` + `s.FontSize`，和当前控件库是否一致？
 6. 是否误把控件加进了 `ohmygoui`？
 7. 是否在库里 import 了控件库或 app 代码？
-8. 是否缓存了 theme 或手写了颜色？
+8. 是否写死了颜色、圆角、字号或间距？

@@ -5,24 +5,23 @@ import (
 	"time"
 
 	"github.com/dustin/go-humanize"
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
 // Time 显示相对时间，并在 tooltip 中显示带时区的完整时间。
-func Time(c *ui.Context, at time.Time) ui.Element {
+func Time(at time.Time) ui.Element {
 	if at.IsZero() {
-		return ui.Text(c, "")
+		return ui.Text("")
 	}
-	element := ui.Text(c, HumanizeTime(at))
+	element := ui.Text(HumanizeTime(at))
 	element.Tooltip(FormatDateTimeZone(at))
 	return element
 }
 
 // TimeMuted 是时间文本的次要色版本。
-func TimeMuted(c *ui.Context, at time.Time) ui.Element {
-	element := Time(c, at)
-	element.TextColor(c.Theme().TextMuted)
-	return element
+func TimeMuted(at time.Time) ui.Element {
+	return Time(at).Style(s.TextColor(s.Palette.TextMuted))
 }
 
 // HumanizeTime 返回相对于当前时间的可读文本。
